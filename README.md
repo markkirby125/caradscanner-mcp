@@ -1,5 +1,7 @@
 # CarAdScanner MCP server: UK used car advert scam checker for AI assistants
 
+[![mcptry](https://mcptry.com/badge/uk.co.caradscanner/advert-scanner)](https://mcptry.com/servers/uk.co.caradscanner/advert-scanner)
+
 A free, remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that lets Claude, Cursor, VS Code and other AI assistants check the wording of a UK used car advert for scam and risk signs. It runs the same 21 fixed checks as the free [CarAdScanner used car advert checker](https://caradscanner.co.uk/): deposit requests before a viewing, 'seller abroad' and courier stories, a missing V5C logbook, viewings away from the seller's home, dealers posing as private sellers, 'sold as seen' wording, warning lights and mileage doubts.
 
 - **Endpoint:** `https://caradscanner.co.uk/mcp` (Streamable HTTP, stateless)
