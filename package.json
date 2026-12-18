@@ -1,0 +1,33 @@
+{
+  "name": "caradscanner-mcp",
+  "version": "1.0.0",
+  "description": "Check UK used car adverts for scam and risk signs: deposit scams, missing V5C, hidden dealers.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Paul Kirby",
+  "homepage": "https://caradscanner.co.uk/mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markkirby125/caradscanner-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "car-scam",
+    "used-cars",
+    "uk",
+    "fraud-detection",
+    "cloudflare-workers"
+  ],
+  "mcpName": "uk.co.caradscanner/advert-scanner",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
