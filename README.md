@@ -53,7 +53,7 @@ Any other MCP client that supports the Streamable HTTP transport can use the sam
 
 | Tool | What it does | Inputs |
 | --- | --- | --- |
-| `scan_car_advert` | Scores an advert from 0 to 100 (grade A, C or F), lists each warning sign with the UK law or guidance behind it (Consumer Rights Act 2015, DMCCA 2024, DVLA guidance), and estimates hidden repair costs in GBP. | `advertText` (required), `askingPrice`, `marketValue`, `year`, `mileage`, `fuel`, `sellerType` |
+| `scan_car_advert` | Scores an advert from 0 to 100 (grade A, C or F), lists each warning sign with the UK law or guidance behind it (Consumer Rights Act 2015, DMCCA 2024, DVLA guidance), estimates hidden repair costs in GBP, and reports potential scam exposure separately. | `advertText` (required), `askingPrice`, `marketValue`, `year`, `mileage`, `fuel`, `sellerType` |
 
 All tools are read-only and idempotent, make no network calls and return both text and `structuredContent`.
 
@@ -95,13 +95,21 @@ Shortened result:
       "id": "deposit_scam",
       "severity": "critical",
       "title": "Asks for a deposit before you have seen the car",
-      "statuteOrRule": "Fraud Act 2006 / Report Fraud"
+      "statuteOrRule": "Fraud Act 2006 / Report Fraud",
+      "estCostGbp": [0, 0],
+      "estScamExposureGbp": [250, 2500]
+    },
+    {
+      "id": "escrow_shipping",
+      "severity": "critical",
+      "title": "'Seller abroad', delivery firm or 'escrow' story",
+      "statuteOrRule": "Fraud Act 2006 (escrow and ghost-car scams)",
+      "estCostGbp": [0, 0],
+      "estScamExposureGbp": [1500, 10000]
     }
   ],
-  "estimatedHiddenCostGbp": [
-    250,
-    2500
-  ]
+  "estimatedRepairCostGbp": [0, 0],
+  "estimatedScamExposureGbp": [1750, 12500]
 }
 ```
 
